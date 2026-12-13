@@ -1,0 +1,6 @@
+.next/
+package-lock.json
+.env
+node_modules/
+coverage/
+*.log

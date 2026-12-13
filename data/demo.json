@@ -1,0 +1,105 @@
+{
+  "users": [
+    {"id":"usr-admin","email":"admin@greentechzone.com","password":"1234@Admin","name":"Ayesha Rahman","role":"Administrator","active":true},
+    {"id":"usr-staff","email":"user@greentechzone.com","password":"1234@User","name":"Rafi Ahmed","role":"Staff user","active":true}
+  ],
+  "customers": [
+    {"id":"cus-northstar","name":"Northstar Retail","contact":"Maya Chen","email":"maya@northstar.example","phone":"+1 415 555 0138","address":"48 Market Street, San Francisco","active":true},
+    {"id":"cus-urban","name":"Urban Living Co.","contact":"Leo Martinez","email":"leo@urbanliving.example","phone":"+1 212 555 0174","address":"120 Spring Street, New York","active":true},
+    {"id":"cus-harbor","name":"Harbor & Home","contact":"Amina Yusuf","email":"amina@harborhome.example","phone":"+1 206 555 0192","address":"86 Elliott Avenue, Seattle","active":true},
+    {"id":"cus-mira","name":"Mira Trading","contact":"Sara Ahmed","email":"sara@miratrading.example","phone":"+1 312 555 0116","address":"24 Lake Street, Chicago","active":true}
+  ],
+  "suppliers": [
+    {"id":"sup-greenparts","name":"GreenParts Supply","contact":"Omar Haddad","email":"orders@greenparts.example","phone":"+1 415 555 0122","address":"19 Industrial Way, Oakland","active":true},
+    {"id":"sup-sunworks","name":"SunWorks Manufacturing","contact":"Ella Brooks","email":"hello@sunworks.example","phone":"+1 503 555 0141","address":"250 Solar Drive, Portland","active":true},
+    {"id":"sup-flowtech","name":"FlowTech Components","contact":"Kai Wilson","email":"sales@flowtech.example","phone":"+1 206 555 0198","address":"33 Harbor Road, Seattle","active":true}
+  ],
+  "products": [
+    {"id":"prd-solar-light","sku":"GTZ-SL-014","name":"Solar Garden Light","type":"Finished Good","category":"Lighting","unit":"pcs","price":1250,"openingQuantity":170,"stock":148,"reorder":30,"active":true},
+    {"id":"prd-irrigation","sku":"GTZ-IC-006","name":"Smart Irrigation Controller","type":"Finished Good","category":"Irrigation","unit":"pcs","price":8400,"openingQuantity":12,"stock":12,"reorder":20,"active":true},
+    {"id":"prd-water-pump","sku":"GTZ-WP-021","name":"EcoFlow Water Pump","type":"Finished Good","category":"Pumps","unit":"pcs","price":15700,"openingQuantity":40,"stock":64,"reorder":18,"active":true},
+    {"id":"prd-grow-panel","sku":"GTZ-GP-009","name":"LED Grow Panel 120W","type":"Finished Good","category":"Grow systems","unit":"pcs","price":22600,"openingQuantity":8,"stock":8,"reorder":15,"active":true},
+    {"id":"prd-sensor","sku":"GTZ-SM-033","name":"Soil Moisture Sensor","type":"Finished Good","category":"Sensors","unit":"pcs","price":3150,"openingQuantity":94,"stock":92,"reorder":24,"active":true},
+    {"id":"prd-battery","sku":"GTZ-BT-102","name":"Lithium Battery Pack 24V","type":"Raw Material","category":"Components","unit":"pcs","price":9800,"openingQuantity":37,"stock":37,"reorder":12,"active":true}
+  ],
+  "salesOrders": [
+    {"id":"SO-2026-0128","customerId":"cus-northstar","date":"2026-11-28","payment":"Bank transfer","status":"Posted","lines":[{"productId":"prd-solar-light","qty":24,"price":1250},{"productId":"prd-irrigation","qty":2,"price":8400},{"productId":"prd-sensor","qty":16,"price":3150}],"total":94800,"voucherId":"RV-2026-0317"},
+    {"id":"SO-2026-0127","customerId":"cus-urban","date":"2026-11-27","payment":"Card","status":"Processing","lines":[{"productId":"prd-water-pump","qty":3,"price":15700},{"productId":"prd-grow-panel","qty":2,"price":22600}],"total":92300},
+    {"id":"SO-2026-0126","customerId":"cus-harbor","date":"2026-11-26","payment":"Bank transfer","status":"Delivered","lines":[{"productId":"prd-solar-light","qty":32,"price":1250},{"productId":"prd-sensor","qty":6,"price":3150}],"total":58900},
+    {"id":"SO-2026-0125","customerId":"cus-mira","date":"2026-11-25","payment":"Cash","status":"Draft","lines":[{"productId":"prd-water-pump","qty":2,"price":15700},{"productId":"prd-irrigation","qty":5,"price":8400}],"total":73400}
+  ],
+  "sampleRequests": [{"id":"SR-2026-0042","customerId":"cus-urban","date":"2026-11-27","status":"Approved","lines":[{"productId":"prd-sensor","qty":2}],"remarks":"Evaluation kit for pilot project"}],
+  "salesReturns": [{"id":"RET-2026-0011","customerId":"cus-harbor","saleId":"SO-2026-0126","date":"2026-11-25","status":"Accepted","lines":[{"productId":"prd-solar-light","qty":2}],"remarks":"Transit damage"}],
+  "purchaseOrders": [{"id":"PO-2026-0074","supplierId":"sup-greenparts","date":"2026-11-26","payment":"Bank transfer","status":"Submitted","lines":[{"productId":"prd-grow-panel","qty":20,"price":15800},{"productId":"prd-battery","qty":12,"price":6800}],"total":398800}],
+  "movements": [
+    {"id":"MV-2026-0182","date":"2026-11-28","productId":"prd-solar-light","type":"Stock Out","qty":24,"source":"Sale","sourceDocument":"SO-2026-0128","remarks":"Customer order fulfillment","createdBy":"Ayesha Rahman"},
+    {"id":"MV-2026-0181","date":"2026-11-27","productId":"prd-sensor","type":"Stock Out","qty":2,"source":"Sample","sourceDocument":"SR-2026-0042","remarks":"Customer evaluation kit","createdBy":"Rafi Ahmed"},
+    {"id":"MV-2026-0180","date":"2026-11-26","productId":"prd-water-pump","type":"Stock In","qty":24,"source":"Purchase Receipt","sourceDocument":"PO-2026-0071","remarks":"Supplier delivery","createdBy":"Imran Hossain"},
+    {"id":"MV-2026-0179","date":"2026-11-25","productId":"prd-solar-light","type":"Stock In","qty":2,"source":"Sales Return","sourceDocument":"RET-2026-0011","remarks":"Transit damage returned","createdBy":"Ayesha Rahman"}
+  ],
+  "accounts": [
+    {"id":"acc-cash","code":"1000","name":"Cash & cash equivalents","category":"Asset","head":"Current assets","balance":486200,"active":true},
+    {"id":"acc-ar","code":"1100","name":"Accounts receivable","category":"Asset","head":"Current assets","balance":128400,"active":true},
+    {"id":"acc-inventory","code":"1200","name":"Inventory","category":"Asset","head":"Current assets","balance":964800,"active":true},
+    {"id":"acc-ap","code":"2000","name":"Accounts payable","category":"Liability","head":"Current liabilities","balance":218600,"active":true},
+    {"id":"acc-capital","code":"3000","name":"Owner capital","category":"Equity","head":"Capital","balance":1250000,"active":true},
+    {"id":"acc-sales","code":"4000","name":"Product sales","category":"Income","head":"Operating income","balance":2845600,"active":true},
+    {"id":"acc-rent","code":"5100","name":"Rent expense","category":"Expense","head":"Operating expenses","balance":255000,"active":true},
+    {"id":"acc-supplies","code":"5200","name":"Office & supplies","category":"Expense","head":"Operating expenses","balance":68100,"active":true}
+  ],
+  "vouchers": [
+    {"id":"JV-2026-0318","type":"Journal","date":"2026-11-27","reference":"RENT-NOV","narration":"Office rent — November","status":"Posted","source":"Manual entry","lines":[{"accountId":"acc-rent","debit":85000,"credit":0},{"accountId":"acc-cash","debit":0,"credit":85000}]},
+    {"id":"RV-2026-0317","type":"Receipt","date":"2026-11-26","reference":"SO-2026-0128","narration":"Northstar Retail payment","status":"Posted","source":"SO-2026-0128","lines":[{"accountId":"acc-cash","debit":186000,"credit":0},{"accountId":"acc-ar","debit":0,"credit":186000}]},
+    {"id":"PV-2026-0316","type":"Payment","date":"2026-11-25","reference":"INV-GP-884","narration":"Supplier invoice · GreenParts","status":"Posted","source":"Manual entry","lines":[{"accountId":"acc-inventory","debit":72400,"credit":0},{"accountId":"acc-cash","debit":0,"credit":72400}]}
+  ],
+  "simpleTransactions": [
+    {"id":"TR-2026-0088","date":"2026-11-28","type":"Income","amount":186000,"payment":"Bank transfer","purpose":"Product sales","party":"Northstar Retail","reference":"SO-2026-0128","remarks":"Order payment received"},
+    {"id":"TR-2026-0087","date":"2026-11-27","type":"Expense","amount":85000,"payment":"Bank transfer","purpose":"Rent & utilities","party":"","reference":"RENT-NOV","remarks":"November office rent"},
+    {"id":"TR-2026-0086","date":"2026-11-26","type":"Expense","amount":72400,"payment":"Bank transfer","purpose":"Inventory purchase","party":"GreenParts Supply","reference":"INV-GP-884","remarks":"Supplier invoice paid"},
+    {"id":"TR-2026-0085","date":"2026-11-24","type":"Income","amount":94500,"payment":"Card","purpose":"Product sales","party":"Urban Living Co.","reference":"SO-2026-0124","remarks":"Card settlement"}
+  ],
+  "employees": [
+    {"id":"EMP-0024","name":"Ayesha Rahman","email":"ayesha@greentechzone.com","phone":"+1 415 555 0110","department":"Operations","title":"Operations Manager","start":"2022-03-14","status":"Active","active":true,"history":[{"date":"2024-01-01","department":"Operations","title":"Operations Manager","status":"Active","notes":"Promoted from Operations Lead"}]},
+    {"id":"EMP-0025","name":"Rafi Ahmed","email":"rafi@greentechzone.com","phone":"+1 415 555 0111","department":"Sales","title":"Sales Executive","start":"2023-06-05","status":"Active","active":true,"history":[{"date":"2023-06-05","department":"Sales","title":"Sales Executive","status":"Active","notes":"Joined sales team"}]},
+    {"id":"EMP-0026","name":"Nadia Karim","email":"nadia@greentechzone.com","phone":"+1 415 555 0112","department":"Finance","title":"Accounts Officer","start":"2021-09-20","status":"On Leave","active":true,"history":[{"date":"2021-09-20","department":"Finance","title":"Accounts Officer","status":"Active","notes":"Joined finance team"}]},
+    {"id":"EMP-0027","name":"Imran Hossain","email":"imran@greentechzone.com","phone":"+1 415 555 0113","department":"Inventory","title":"Warehouse Lead","start":"2022-11-07","status":"Active","active":true,"history":[{"date":"2022-11-07","department":"Inventory","title":"Warehouse Lead","status":"Active","notes":"Warehouse operations"}]}
+  ],
+  "attendance": [
+    {"id":"att-1","date":"2026-11-28","employeeId":"EMP-0024","status":"Present","in":"08:42","out":"17:16","remarks":""},
+    {"id":"att-2","date":"2026-11-28","employeeId":"EMP-0025","status":"Present","in":"08:55","out":"17:04","remarks":""},
+    {"id":"att-3","date":"2026-11-28","employeeId":"EMP-0026","status":"On Leave","in":"","out":"","remarks":"Approved annual leave"},
+    {"id":"att-4","date":"2026-11-28","employeeId":"EMP-0027","status":"Late","in":"09:18","out":"","remarks":"Traffic delay"}
+  ],
+  "leaveRequests": [
+    {"id":"LV-2026-0034","employeeId":"EMP-0026","type":"Annual leave","start":"2026-11-28","end":"2026-11-29","days":2,"reason":"Family commitment","status":"Approved","reviewer":"Ayesha Rahman"},
+    {"id":"LV-2026-0035","employeeId":"EMP-0025","type":"Personal leave","start":"2026-12-03","end":"2026-12-03","days":1,"reason":"Medical appointment","status":"Pending","reviewer":""}
+  ],
+  "settings": {
+    "paymentTypes":["Bank transfer","Card","Cash","Mobile banking"],
+    "productCategories":["Lighting","Irrigation","Pumps","Grow systems","Sensors","Components"],
+    "units":["pcs","box","set","meter"],
+    "departments":["Operations","Sales","Finance","Inventory"],
+    "leaveTypes":["Annual leave","Sick leave","Personal leave","Unpaid leave"],
+    "incomeCategories":["Product sales","Service income","Other income"],
+    "expenseCategories":["Rent & utilities","Inventory purchase","Payroll","Travel","Office supplies"],
+    "financialYears":[{"name":"FY 2026","start":"2026-01-01","end":"2026-12-31","active":true}],
+    "fullAccountingAutomation":true,
+    "sampleExpensePolicy":false,
+    "purchaseReceiptVoucher":false,
+    "bankAccounts":[{"id":"bank-main","name":"Northwind Bank · Operating ····3108"},{"id":"bank-reserve","name":"Green Capital Bank · Reserve ····8421"}]
+  },
+  "units": [{"id":"UNIT-PCS","name":"Pieces","code":"pcs","description":"Individual units","active":true},{"id":"UNIT-BOX","name":"Box","code":"box","description":"Boxed units","active":true},{"id":"UNIT-SET","name":"Set","code":"set","description":"Complete sets","active":true}],
+  "paymentTypes": [{"id":"PAY-BANK","name":"Bank transfer","code":"BANK","description":"Bank payment","active":true},{"id":"PAY-CARD","name":"Card","code":"CARD","description":"Card payment","active":true},{"id":"PAY-CASH","name":"Cash","code":"CASH","description":"Cash payment","active":true},{"id":"PAY-MOBILE","name":"Mobile banking","code":"MOBILE","description":"Mobile wallet payment","active":true}],
+  "financialYears": [{"id":"FY-2026","name":"FY 2026","code":"2026","start":"2026-01-01","end":"2026-12-31","active":true}],
+  "categories": [{"id":"CAT-INCOME-SALES","name":"Product sales","type":"Income","code":"INC-01","active":true},{"id":"CAT-INCOME-SERVICE","name":"Service income","type":"Income","code":"INC-02","active":true},{"id":"CAT-EXP-RENT","name":"Rent & utilities","type":"Expense","code":"EXP-01","active":true},{"id":"CAT-EXP-PURCHASE","name":"Inventory purchase","type":"Expense","code":"EXP-02","active":true}],
+  "departments": [{"id":"DEP-OPS","name":"Operations","code":"OPS","description":"Business operations","active":true},{"id":"DEP-SALES","name":"Sales","code":"SAL","description":"Customer sales","active":true},{"id":"DEP-FIN","name":"Finance","code":"FIN","description":"Finance and accounting","active":true},{"id":"DEP-INV","name":"Inventory","code":"INV","description":"Warehouse and inventory","active":true}],
+  "attendanceStatuses": [{"id":"ATT-PRESENT","name":"Present","code":"P","description":"At work","active":true},{"id":"ATT-ABSENT","name":"Absent","code":"A","description":"Not at work","active":true},{"id":"ATT-LATE","name":"Late","code":"L","description":"Arrived late","active":true},{"id":"ATT-LEAVE","name":"On Leave","code":"OL","description":"Approved leave","active":true}],
+  "leaveTypes": [{"id":"LEAVE-ANNUAL","name":"Annual leave","code":"AL","description":"Annual paid leave","active":true},{"id":"LEAVE-SICK","name":"Sick leave","code":"SL","description":"Medical leave","active":true},{"id":"LEAVE-PERSONAL","name":"Personal leave","code":"PL","description":"Personal time off","active":true},{"id":"LEAVE-UNPAID","name":"Unpaid leave","code":"UL","description":"Unpaid leave","active":true}],
+  "chart": [{"month":"Jun","revenue":184000},{"month":"Jul","revenue":216000},{"month":"Aug","revenue":198000},{"month":"Sep","revenue":258000},{"month":"Oct","revenue":312000},{"month":"Nov","revenue":386000}],
+  "activity": [
+    {"id":"act-1","title":"Sales order posted","detail":"Northstar Retail · SO-2026-0128","time":"10 min ago","module":"Sales"},
+    {"id":"act-2","title":"Stock replenished","detail":"EcoFlow Water Pump · +24 pcs","time":"42 min ago","module":"Inventory"},
+    {"id":"act-3","title":"Payment voucher posted","detail":"PV-2026-0316 · $72,400","time":"2 hours ago","module":"Full Accounting"},
+    {"id":"act-4","title":"Leave request approved","detail":"Nadia Karim · Nov 28–29","time":"3 hours ago","module":"Human Resources"}
+  ]
+}
